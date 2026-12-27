@@ -1,0 +1,55 @@
+{
+  "name": "vcd-demo-worker",
+  "main": "worker-wrapper.mjs",
+  "workers_dev": true,
+  "preview_urls": false,
+  "compatibility_date": "2026-10-11",
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1,
+    "redact_query_string": false,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1,
+      "persist": true,
+      "invocation_logs": true
+    },
+    "traces": {
+      "enabled": false,
+      "persist": true,
+      "head_sampling_rate": 1
+    }
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_id": "__RUNTIME_ID_002__",
+      "database_name": "vcd-demo-messages"
+    }
+  ],
+  "account_id": "__RUNTIME_ID_003__",
+  "compatibility_flags": [],
+  "routes": [],
+  "triggers": {
+    "crons": []
+  },
+  "keep_vars": false,
+  "send_metrics": false,
+  "secrets": {
+    "required": [
+      "DIGEST_API_TOKEN",
+      "VK_CALLBACK_SECRET",
+      "VK_CONFIRMATION_CODE",
+      "VK_MANUAL_ACCESS_TOKEN"
+    ]
+  },
+  "vars": {
+    "MANUAL_ENABLED": "true",
+    "MANUAL_GENERATION_ENABLED": "true",
+    "MANUAL_CONTROL_PEER_ID": "__RUNTIME_ID_004__",
+    "MANUAL_ALLOWED_USER_IDS": "__RUNTIME_PRIVATEID_001__",
+    "MANUAL_ALLOWED_MEMBER_IDS": "__RUNTIME_PRIVATEID_001__",
+    "MANUAL_COMMUNITY_ID": "__RUNTIME_PRIVATEID_002__",
+    "N8N_MANUAL_WEBHOOK_URL": "https://__RUNTIME_HOST_003__/webhook/__RUNTIME_ROUTE_001__"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "vcd-3-regression-local",
+  "main": "worker-wrapper.mjs",
+  "compatibility_date": "2026-10-11",
+  "compatibility_flags": [],
+  "workers_dev": false,
+  "preview_urls": false,
+  "send_metrics": false,
+  "d1_databases": [{
+    "binding": "DB",
+    "database_name": "vcd-3-regression-local",
+    "database_id": "__RUNTIME_ID_005__"
+  }],
+  "vars": {"MANUAL_ENABLED": "false", "MANUAL_GENERATION_ENABLED": "false"}
+}

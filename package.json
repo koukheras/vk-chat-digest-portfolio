@@ -1,0 +1,22 @@
+{
+  "name": "vk-chat-digest-manual",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "test:n8n:smoke": "node tests/n8n-engine/run.mjs",
+    "build:local": "node scripts/build-local.mjs && node scripts/build-scheduled.mjs",
+    "build:scheduled": "node scripts/build-scheduled.mjs",
+    "check:scheduled": "node scripts/check-scheduled-baseline.mjs",
+    "check:staged": "node scripts/check-staged.mjs"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "devDependencies": {
+    "@n8n/tournament": "1.15.0",
+    "esbuild": "0.28.2",
+    "miniflare": "5.20261019.1-beta",
+    "wrangler": "4.151.3"
+  }
+}

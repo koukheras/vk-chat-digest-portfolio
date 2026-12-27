@@ -1,0 +1,53 @@
+{
+  "checked_at": "2026-10-22T10:46:43.181Z",
+  "ok": true,
+  "deployment_id": "__RUNTIME_METADATA_002__",
+  "version_id": "__RUNTIME_METADATA_003__",
+  "version_number": 9,
+  "traffic_percentage": 100,
+  "manual_enabled": "false",
+  "source_sha256": "43b556b255012786f874a40b51c45697e5c2220fde7d2e14cc006c73118dba1d",
+  "source_matches_tested_bundle": true,
+  "settings_preserved": true,
+  "secret_names": [
+    "DIGEST_API_TOKEN",
+    "VK_CALLBACK_SECRET",
+    "VK_CONFIRMATION_CODE"
+  ],
+  "d1": {
+    "binding": "DB",
+    "database_name": "vcd-demo-messages",
+    "database_id": "__RUNTIME_ID_002__"
+  },
+  "vars": {
+    "MANUAL_ENABLED": "false",
+    "MANUAL_CONTROL_PEER_ID": "__RUNTIME_ID_004__",
+    "MANUAL_ALLOWED_USER_IDS": "__RUNTIME_PRIVATEID_001__",
+    "MANUAL_ALLOWED_MEMBER_IDS": "__RUNTIME_PRIVATEID_001__",
+    "MANUAL_COMMUNITY_ID": "__RUNTIME_PRIVATEID_002__",
+    "MANUAL_MAX_MESSAGES": "1000",
+    "N8N_MANUAL_WEBHOOK_URL": "https://__RUNTIME_HOST_003__/webhook/__RUNTIME_ROUTE_001__"
+  },
+  "compatibility_date": "2026-10-11",
+  "compatibility_flags": [],
+  "workers_dev": true,
+  "preview_urls": false,
+  "routes": [],
+  "crons": [],
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1,
+    "redact_query_string": false,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1,
+      "persist": true,
+      "invocation_logs": true
+    },
+    "traces": {
+      "enabled": false,
+      "persist": true,
+      "head_sampling_rate": 1
+    }
+  }
+}

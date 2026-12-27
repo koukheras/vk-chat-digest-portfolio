@@ -1,0 +1,54 @@
+name: Offline portable baseline
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: offline-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  portable-unit:
+    name: VCD portable unit tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24.12.0'
+      - name: Materialize synthetic runtime
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp runtime-map.synthetic.json "$RUNNER_TEMP/runtime-map.synthetic.json"
+          python3 tools/materialize-source.py "$GITHUB_WORKSPACE" "$RUNNER_TEMP/runtime-map.synthetic.json" "$RUNNER_TEMP/portable"
+      - name: Install locked test dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/portable"
+          npm ci --ignore-scripts --no-audit --no-fund
+      - name: Offline tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/portable"
+          mkdir -p "$RUNNER_TEMP/offline-home"
+          offline() {
+            sudo -n unshare --net --setuid="$(id -u)" --setgid="$(id -g)" -- env -i PATH="$PATH" HOME="$RUNNER_TEMP/offline-home" VCD_SYNTHETIC_RUNTIME=1 npm_config_offline=true "$@"
+          }
+          offline node --version
+          offline node --test --test-reporter=tap --test-isolation=none \
+            tests/confirmation.test.mjs \
+            tests/direct-command.test.mjs \
+            tests/configuration.test.mjs \
+            tests/final-opus.test.mjs
